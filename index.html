@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><title>BugBounty UXCam A1 child</title>
+<script>
+(function(appKey, opts){
+  window.uxc={__t:[],__ak:appKey,__o:opts,
+    event:function(n,p){this.__t.push(['event',n,p])},
+    setUserIdentity:function(i){this.__t.push(['setUserIdentity',i])},
+    setUserProperty:function(k,v){this.__t.push(['setUserProperty',k,v])},
+    setUserProperties:function(p){this.__t.push(['setUserProperties',p])}};
+  var head=document.getElementsByTagName('head')[0];
+  var script=document.createElement('script');
+  script.type='text/javascript';
+  script.src='https://websdk-recording.uxcam.com/index.js';
+  script.async=true; script.defer=true; script.id='uxcam-web-sdk'; script.crossOrigin='anonymous';
+  head.appendChild(script);
+})(new URLSearchParams(location.search).get('key') || 'BugBounty-A1-synthetic-key-20261223', {recordCrossOriginIframes:false});
+</script></head>
+<body>
+<h1>UXCAM-A1-DOM-MARKER-7f3a91</h1>
+<p>Synthetic verifier page. No real data.</p>
+<label>Search <input id="q" type="text" value=""></label>
+<label>Notes <textarea id="notes"></textarea></label>
+<select id="sel"><option>alpha</option><option>UXCAM-A1-SELECT-MARKER-7f3a91</option></select>
+<button id="btn">Synthetic button</button>
+<div id="mut"></div>
+<script>
+window.addEventListener('load', function(){
+  setTimeout(function(){
+    var q=document.getElementById('q');
+    q.focus(); q.value='UXCAM-A1-INPUT-MARKER-7f3a91';
+    q.dispatchEvent(new Event('input',{bubbles:true}));
+    q.dispatchEvent(new Event('change',{bubbles:true}));
+    var n=document.getElementById('notes');
+    n.value='UXCAM-A1-TEXTAREA-MARKER-7f3a91';
+    n.dispatchEvent(new Event('input',{bubbles:true}));
+    document.getElementById('sel').selectedIndex=1;
+    document.getElementById('sel').dispatchEvent(new Event('change',{bubbles:true}));
+    document.getElementById('mut').textContent='UXCAM-A1-MUTATION-MARKER-7f3a91';
+    document.getElementById('btn').click();
+    if(window.uxc){
+      window.uxc.setUserIdentity('UXCAM-A1-IDENTITY-MARKER-7f3a91');
+      window.uxc.event('UXCAM-A1-EVENT-MARKER-7f3a91',{marker:'UXCAM-A1-EVENTPROP-MARKER-7f3a91'});
+    }
+  }, 2500);
+});
+</script></body></html>
